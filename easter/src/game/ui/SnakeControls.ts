@@ -101,6 +101,8 @@ export class SnakeControls {
   setButton(label: string | null): void {
     this.button.textContent = label ?? "";
     this.button.style.display = label ? "" : "none";
+    // A hidden button keeps focus, so Enter or Space would press it again
+    if (!label) this.button.blur();
   }
 
   dispose(): void {
