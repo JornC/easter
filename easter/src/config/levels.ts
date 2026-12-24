@@ -1,6 +1,7 @@
 import { GridColors } from "../game/grid/HexGrid";
 import { GameOfLifeColors } from "../game/grid/GameOfLifeGrid";
 import { SnakeColors } from "../game/grid/SnakeGrid";
+import { TetrisConfig } from "../game/state/TetrisState";
 
 export interface GameOfLifeConfig {
   hexSize: number;
@@ -23,6 +24,20 @@ export const GAME_OF_LIFE_CONFIG: Record<"NL" | "UK", GameOfLifeConfig> = {
       dead: "#e8f5e9",
       border: "#81c784",
     },
+  },
+};
+
+// Start points of the 2021 calculator easter egg, on each AERIUS receptor grid.
+export const TETRIS_CONFIG: Record<"NL" | "UK", TetrisConfig> = {
+  NL: {
+    start: [132679, 486085],
+    gridOrigin: [3604, 296800],
+    hexSize: 100,
+  },
+  UK: {
+    start: [433967, 332696],
+    gridOrigin: [-4000, 4000],
+    hexSize: 200,
   },
 };
 
