@@ -1,5 +1,6 @@
 import { GridColors } from "../game/grid/HexGrid";
 import { GameOfLifeColors } from "../game/grid/GameOfLifeGrid";
+import { SnakeColors } from "../game/grid/SnakeGrid";
 
 export interface GameOfLifeConfig {
   hexSize: number;
@@ -136,6 +137,57 @@ export const LOCALITIES: Record<"NL" | "UK", LocalityConfig> = {
         hexSize: 400,
         colors: tealColors,
       },
+    ],
+  },
+};
+
+export interface SnakeLevel {
+  center: [number, number];
+  size: number; // metres
+  goal: number;
+  speed: number; // milliseconds per step
+}
+
+export interface SnakeConfig {
+  hexSize: number;
+  gridOrigin: [number, number]; // a hexagon center on the AERIUS grid
+  colors: SnakeColors;
+  levels: SnakeLevel[];
+}
+
+const snakeColors: SnakeColors = {
+  snake: "#000000",
+  food: "#ff0000",
+  border: "#ffffff",
+};
+
+export const SNAKE_CONFIG: Record<"NL" | "UK", SnakeConfig> = {
+  NL: {
+    hexSize: 100,
+    gridOrigin: [3604, 296800],
+    colors: snakeColors,
+    // The levels of the old calculator snake
+    levels: [
+      { center: [223506, 557867], size: 2000, goal: 5, speed: 750 },
+      { center: [193447, 413606], size: 800, goal: 12, speed: 350 },
+      { center: [146917, 397487], size: 1600, goal: 7, speed: 500 },
+      { center: [134168, 463949], size: 2000, goal: 14, speed: 200 },
+      { center: [186468, 463520], size: 4000, goal: 12, speed: 120 },
+      { center: [190097, 308083], size: 4000, goal: 15, speed: 80 },
+    ],
+  },
+  UK: {
+    hexSize: 400,
+    gridOrigin: [-4000, 4000],
+    colors: snakeColors,
+    // New Forest, Eryri, Mourne, Dark Peak, North York Moors, Cairngorms
+    levels: [
+      { center: [428246, 107353], size: 8000, goal: 5, speed: 750 },
+      { center: [260981, 354378], size: 3200, goal: 12, speed: 350 },
+      { center: [140395, 483344], size: 6400, goal: 7, speed: 500 },
+      { center: [408545, 387580], size: 8000, goal: 14, speed: 200 },
+      { center: [469579, 499918], size: 16000, goal: 12, speed: 120 },
+      { center: [299504, 801113], size: 16000, goal: 15, speed: 80 },
     ],
   },
 };
