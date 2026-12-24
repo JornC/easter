@@ -1,6 +1,7 @@
 import { PatternName } from "../grid/GameOfLifeGrid";
+import { TetrisStatus } from "../state/TetrisState";
 
-export type GameType = "life" | "minesweeper" | "snake";
+export type GameType = "life" | "minesweeper" | "snake" | "tetris";
 
 export class GamePanel {
   private container: HTMLDivElement;
@@ -18,6 +19,8 @@ export class GamePanel {
   private isPlaying: boolean = false;
   private playButton: HTMLButtonElement | null = null;
   private currentPattern: PatternName = "glider";
+  private tetrisStatus: HTMLDivElement | null = null;
+  onTetrisStart: () => void = () => {};
 
   constructor(
     onExit: Function,
@@ -146,8 +149,14 @@ export class GamePanel {
     minesweeperOption.textContent = "Minesweeper";
     minesweeperOption.selected = this.currentGame === "minesweeper";
 
+    const tetrisOption = document.createElement("option");
+    tetrisOption.value = "tetris";
+    tetrisOption.textContent = "Tetris";
+    tetrisOption.selected = this.currentGame === "tetris";
+
     select.appendChild(lifeOption);
     select.appendChild(minesweeperOption);
+    select.appendChild(tetrisOption);
 
     const snakeOption = document.createElement("option");
     snakeOption.value = "snake";
@@ -174,6 +183,8 @@ export class GamePanel {
 
     if (this.currentGame === "life") {
       this.createLifeControls();
+    } else if (this.currentGame === "tetris") {
+      this.createTetrisControls();
     } else if (this.currentGame === "minesweeper") {
       this.createLevelButtons();
     }
@@ -291,6 +302,71 @@ export class GamePanel {
   setPlaying(playing: boolean): void {
     this.isPlaying = playing;
     this.updatePlayButton();
+  }
+
+  private createTetrisControls(): void {
+    const instructions = document.createElement("div");
+    instructions.style.cssText = `
+      font-size: 0.8rem;
+      color: #666;
+      line-height: 1.4;
+      padding: 0.5rem;
+      background: #f5f5f5;
+      border-radius: 0.3rem;
+      margin-bottom: 0.5rem;
+    `;
+    instructions.innerHTML = `
+      <strong>Controls:</strong><br>
+      Left / A: move left<br>
+      Right / D: move right<br>
+      Down / S: move down<br>
+      Up / Q / right Shift: rotate clockwise<br>
+      E / left Shift: rotate counterclockwise<br>
+      <br>
+      Fill a zigzag row from wall to wall to clear it.
+    `;
+
+    this.tetrisStatus = document.createElement("div");
+    this.tetrisStatus.style.cssText = `
+      font-size: 0.9rem;
+      color: #333;
+      line-height: 1.5;
+    `;
+
+    const newGameButton = document.createElement("button");
+    newGameButton.textContent = "New game";
+    newGameButton.style.cssText = this.getButtonStyle("#4CAF50");
+    newGameButton.onclick = () => {
+      newGameButton.blur();
+      this.onTetrisStart();
+    };
+
+    this.buttonContainer.appendChild(instructions);
+    this.buttonContainer.appendChild(this.tetrisStatus);
+    this.buttonContainer.appendChild(newGameButton);
+
+    // Arrow keys on a focused select would switch the game.
+    this.container.querySelector<HTMLSelectElement>("#game-selector")?.blur();
+  }
+
+  setTetrisStatus(status: TetrisStatus): void {
+    if (this.tetrisStatus) {
+      this.tetrisStatus.innerHTML = `
+        Score: <strong>${status.score}</strong><br>
+        Lines: ${status.lines}<br>
+        Level: ${status.level}<br>
+        Best: ${status.best}
+      `;
+    }
+
+    this.clearGameOver();
+    if (status.state === "over") {
+      this.setGameOver(false);
+    } else if (status.countdown >= 1 && status.countdown <= 3) {
+      const message =
+        this.container.querySelector<HTMLDivElement>("#game-status");
+      if (message) message.textContent = `Tetris in ${status.countdown}..`;
+    }
   }
 
   private createLevelButtons() {

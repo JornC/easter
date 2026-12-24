@@ -6,12 +6,15 @@ import {
   LocalityConfig,
   GAME_OF_LIFE_CONFIG,
   SNAKE_CONFIG,
+  TETRIS_CONFIG,
 } from "../config/levels";
 import { GamePanel, GameType } from "../game/ui/GamePanel";
 import { ProgressManager } from "../game/state/Progress";
 import { SnakeController } from "./SnakeController";
 import { GameOfLifeLogic } from "../game/state/GameOfLifeState";
 import { GameOfLifeGrid, PatternName } from "../game/grid/GameOfLifeGrid";
+import { TetrisLogic } from "../game/state/TetrisState";
+import { TetrisGrid } from "../game/grid/TetrisGrid";
 
 export class GameController {
   private grid: HexGrid | null = null;
@@ -28,6 +31,9 @@ export class GameController {
   private lifeLogic: GameOfLifeLogic | null = null;
   private lifeGrid: GameOfLifeGrid | null = null;
   private currentGameType: GameType = "life";
+
+  private tetrisLogic: TetrisLogic | null = null;
+  private tetrisGrid: TetrisGrid | null = null;
 
   constructor() {
     this.progress = new ProgressManager();
@@ -58,6 +64,7 @@ export class GameController {
       (pattern: PatternName) => this.selectPattern(pattern),
       this.currentGameType,
     );
+    this.panel.onTetrisStart = () => this.tetrisLogic?.start();
 
     // Start with Game of Life by default
     this.activateGameOfLife();
@@ -117,6 +124,8 @@ export class GameController {
       this.disposeGameOfLife();
     } else if (this.currentGameType === "snake") {
       this.disposeSnake();
+    } else if (this.currentGameType === "tetris") {
+      this.disposeTetris();
     } else {
       this.disposeMinesweeper();
     }
@@ -127,6 +136,8 @@ export class GameController {
       this.activateGameOfLife();
     } else if (game === "snake") {
       this.activateSnake();
+    } else if (game === "tetris") {
+      this.activateTetris();
     } else {
       this.activateMinesweeper();
     }
@@ -163,6 +174,29 @@ export class GameController {
   private disposeSnake() {
     this.snake?.dispose();
     this.snake = null;
+  }
+
+  private activateTetris() {
+    if (!this.map) return;
+
+    const config = TETRIS_CONFIG[this.localityKey];
+    this.tetrisLogic = new TetrisLogic(config, (status) => {
+      this.tetrisGrid?.update();
+      this.panel?.setTetrisStatus(status);
+    });
+    this.tetrisGrid = new TetrisGrid(this.map, config, this.tetrisLogic);
+    this.tetrisLogic.start();
+  }
+
+  private disposeTetris() {
+    if (this.tetrisLogic) {
+      this.tetrisLogic.dispose();
+      this.tetrisLogic = null;
+    }
+    if (this.tetrisGrid) {
+      this.tetrisGrid.dispose();
+      this.tetrisGrid = null;
+    }
   }
 
   private clearLife() {
@@ -232,6 +266,7 @@ export class GameController {
     this.disposeGameOfLife();
     this.disposeMinesweeper();
     this.disposeSnake();
+    this.disposeTetris();
 
     if (this.panel) {
       this.panel.dispose();
