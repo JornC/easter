@@ -219,5 +219,6 @@ export class GameController {
     this.locality = null;
     this.onExitCallback = null;
     this.map = null;
+    this.currentGameType = "life";
   }
 }
