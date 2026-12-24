@@ -76,3 +76,7 @@ Northern Ireland.
 
 Controls: the numpad (7, 8, 9, 4, 5 and 6) or the letter keys U, I, O, J, K and L. The panel shows which key goes
 where. The keys only work while a level runs, and not while you type in a field.
+
+## Tetris
+
+The hexagonal Tetris from the 2021 calculator easter egg, back on the AERIUS receptor grid. The arena stands where it used to: in the IJmeer for NL and in Derby for UK. Move with the arrow keys or A, S and D, and rotate with Up, Q, E or Shift. A zigzag row that is full from wall to wall is cleared. The best score is kept in the browser.
