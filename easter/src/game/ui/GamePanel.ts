@@ -1,7 +1,15 @@
 import { PatternName } from "../grid/GameOfLifeGrid";
 import { TetrisStatus } from "../state/TetrisState";
 
-export type GameType = "life" | "minesweeper" | "snake" | "tetris";
+export type GameType = "ice" | "life" | "minesweeper" | "snake" | "tetris";
+
+const GAME_NAMES: Record<GameType, string> = {
+  ice: "Ice age",
+  life: "Game of Life",
+  minesweeper: "Minesweeper",
+  snake: "Snake",
+  tetris: "Tetris",
+};
 
 export class GamePanel {
   private container: HTMLDivElement;
@@ -21,6 +29,7 @@ export class GamePanel {
   private currentPattern: PatternName = "glider";
   private tetrisStatus: HTMLDivElement | null = null;
   onTetrisStart: () => void = () => {};
+  private games: GameType[];
 
   constructor(
     onExit: Function,
@@ -32,7 +41,9 @@ export class GamePanel {
     onTogglePlay: () => void,
     onSelectPattern: (pattern: PatternName) => void,
     currentGame: GameType = "life",
+    games: GameType[] = ["life", "minesweeper", "tetris", "snake"],
   ) {
+    this.games = games;
     this.onExit = onExit;
     this.numLevels = numLevels;
     this.maxUnlockedLevel = maxUnlockedLevel;
@@ -139,30 +150,13 @@ export class GamePanel {
       cursor: pointer;
     `;
 
-    const lifeOption = document.createElement("option");
-    lifeOption.value = "life";
-    lifeOption.textContent = "Game of Life";
-    lifeOption.selected = this.currentGame === "life";
-
-    const minesweeperOption = document.createElement("option");
-    minesweeperOption.value = "minesweeper";
-    minesweeperOption.textContent = "Minesweeper";
-    minesweeperOption.selected = this.currentGame === "minesweeper";
-
-    const tetrisOption = document.createElement("option");
-    tetrisOption.value = "tetris";
-    tetrisOption.textContent = "Tetris";
-    tetrisOption.selected = this.currentGame === "tetris";
-
-    select.appendChild(lifeOption);
-    select.appendChild(minesweeperOption);
-    select.appendChild(tetrisOption);
-
-    const snakeOption = document.createElement("option");
-    snakeOption.value = "snake";
-    snakeOption.textContent = "Snake";
-    snakeOption.selected = this.currentGame === "snake";
-    select.appendChild(snakeOption);
+    for (const game of this.games) {
+      const option = document.createElement("option");
+      option.value = game;
+      option.textContent = GAME_NAMES[game];
+      option.selected = this.currentGame === game;
+      select.appendChild(option);
+    }
 
     select.onchange = (e) => {
       const selectedGame = (e.target as HTMLSelectElement).value as GameType;

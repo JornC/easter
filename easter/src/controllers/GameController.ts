@@ -15,6 +15,7 @@ import { GameOfLifeLogic } from "../game/state/GameOfLifeState";
 import { GameOfLifeGrid, PatternName } from "../game/grid/GameOfLifeGrid";
 import { TetrisLogic } from "../game/state/TetrisState";
 import { TetrisGrid } from "../game/grid/TetrisGrid";
+import { IceAge } from "../ice/IceAge";
 
 export class GameController {
   private grid: HexGrid | null = null;
@@ -35,6 +36,8 @@ export class GameController {
   private tetrisLogic: TetrisLogic | null = null;
   private tetrisGrid: TetrisGrid | null = null;
 
+  private ice: IceAge | null = null;
+
   constructor() {
     this.progress = new ProgressManager();
   }
@@ -47,6 +50,11 @@ export class GameController {
     if (!this.locality) {
       throw new Error(`Unknown locality: ${locality}`);
     }
+
+    // The ice age is Dutch: NL starts with it, UK keeps the older games.
+    const older: GameType[] = ["life", "minesweeper", "tetris", "snake"];
+    const games: GameType[] = locality === "NL" ? ["ice", ...older] : older;
+    this.currentGameType = games[0];
 
     // Create the panel first (always needed)
     this.panel = new GamePanel(
@@ -63,11 +71,37 @@ export class GameController {
       () => this.toggleLife(),
       (pattern: PatternName) => this.selectPattern(pattern),
       this.currentGameType,
+      games,
     );
     this.panel.onTetrisStart = () => this.tetrisLogic?.start();
 
-    // Start with Game of Life by default
-    this.activateGameOfLife();
+    this.activateGame(this.currentGameType);
+  }
+
+  private activateGame(game: GameType) {
+    if (game === "ice") this.activateIce();
+    else if (game === "life") this.activateGameOfLife();
+    else if (game === "snake") this.activateSnake();
+    else if (game === "tetris") this.activateTetris();
+    else this.activateMinesweeper();
+  }
+
+  private disposeGame(game: GameType) {
+    if (game === "ice") this.disposeIce();
+    else if (game === "life") this.disposeGameOfLife();
+    else if (game === "snake") this.disposeSnake();
+    else if (game === "tetris") this.disposeTetris();
+    else this.disposeMinesweeper();
+  }
+
+  private activateIce() {
+    if (!this.map || !this.panel) return;
+    this.ice = new IceAge(this.map, this.panel.controls);
+  }
+
+  private disposeIce() {
+    this.ice?.dispose();
+    this.ice = null;
   }
 
   private activateGameOfLife() {
@@ -119,28 +153,9 @@ export class GameController {
   private switchGame(game: GameType) {
     if (game === this.currentGameType) return;
 
-    // Dispose current game
-    if (this.currentGameType === "life") {
-      this.disposeGameOfLife();
-    } else if (this.currentGameType === "snake") {
-      this.disposeSnake();
-    } else if (this.currentGameType === "tetris") {
-      this.disposeTetris();
-    } else {
-      this.disposeMinesweeper();
-    }
-
-    // Activate new game
+    this.disposeGame(this.currentGameType);
     this.currentGameType = game;
-    if (game === "life") {
-      this.activateGameOfLife();
-    } else if (game === "snake") {
-      this.activateSnake();
-    } else if (game === "tetris") {
-      this.activateTetris();
-    } else {
-      this.activateMinesweeper();
-    }
+    this.activateGame(game);
   }
 
   private disposeGameOfLife() {
@@ -263,6 +278,7 @@ export class GameController {
   }
 
   deactivate() {
+    this.disposeIce();
     this.disposeGameOfLife();
     this.disposeMinesweeper();
     this.disposeSnake();
