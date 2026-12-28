@@ -79,4 +79,4 @@ where. The keys only work while a level runs, and not while you type in a field.
 
 ## Tetris
 
-The hexagonal Tetris from the 2021 calculator easter egg, back on the AERIUS receptor grid. The arena stands where it used to: in the IJmeer for NL and in Derby for UK. Move with the arrow keys or A, S and D, and rotate with Up, Q, E or Shift. A zigzag row that is full from wall to wall is cleared. The best score is kept in the browser.
+The hexagonal Tetris from the 2021 calculator easter egg, back on the AERIUS receptor grid. The arena stands where it used to: in the IJmeer for NL and in Derby for UK. Move with the arrow keys or A, S and D, and rotate with Up, Q, E or Shift. A zigzag row that is full from wall to wall is cleared. Every 10 lines is a new level, and each level is a little faster. The best score is kept in the browser.

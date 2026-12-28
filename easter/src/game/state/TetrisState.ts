@@ -30,6 +30,9 @@ type Block = { cell: Cell; fill: string };
 type Flash = { blocks: Block[]; fill: string | null };
 
 const PERIOD_MS = 300;
+// Each level ticks this much faster, down to MIN_PERIOD_MS
+const SPEED_UP = 0.9;
+const MIN_PERIOD_MS = 150;
 const ARENA_WIDTH = 9;
 const ARENA_HEIGHT = 20;
 const LINE_SCORES = [40, 100, 300, 1200];
@@ -233,7 +236,7 @@ export class TetrisLogic {
 
   private play(): void {
     this.state = "playing";
-    this.loopId = window.setInterval(() => this.cycle(), PERIOD_MS);
+    this.startLoop();
     this.stageNext();
     this.update();
   }
@@ -282,9 +285,13 @@ export class TetrisLogic {
   }
 
   private completeRows(): void {
+    const level = this.level();
     const cleared = this.clearRows(this.upperRows) + this.clearRows(this.lowerRows);
     if (cleared > 0) {
       this.skipNextCycle = true;
+    }
+    if (this.level() > level) {
+      this.startLoop();
     }
   }
 
@@ -305,13 +312,13 @@ export class TetrisLogic {
       }
     }
     this.flash(flash);
-    this.later(PERIOD_MS - 20, () => this.dropRows(rows, complete));
+    this.later(this.period() - 20, () => this.dropRows(rows, complete));
 
     return complete.length;
   }
 
   private flash(flash: Flash): void {
-    const frame = PERIOD_MS / 6;
+    const frame = this.period() / 6;
     this.flashes.add(flash);
     for (let i = 1; i <= 5; i++) {
       this.later(i * frame, () => {
@@ -445,6 +452,10 @@ export class TetrisLogic {
     return Math.floor(this.lines / 10) + 1;
   }
 
+  private period(): number {
+    return Math.max(MIN_PERIOD_MS, PERIOD_MS * SPEED_UP ** (this.level() - 1));
+  }
+
   private update(): void {
     this.onUpdate(this.getStatus());
   }
@@ -455,6 +466,11 @@ export class TetrisLogic {
       action();
     }, ms);
     this.timeouts.add(id);
+  }
+
+  private startLoop(): void {
+    this.stopLoop();
+    this.loopId = window.setInterval(() => this.cycle(), this.period());
   }
 
   private stopLoop(): void {
