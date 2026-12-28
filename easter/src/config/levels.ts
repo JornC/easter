@@ -37,7 +37,7 @@ export const TETRIS_CONFIG: Record<"NL" | "UK", TetrisConfig> = {
   UK: {
     start: [433967, 332696],
     gridOrigin: [-4000, 4000],
-    hexSize: 200,
+    hexSize: 400,
   },
 };
 
