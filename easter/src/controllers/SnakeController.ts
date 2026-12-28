@@ -13,11 +13,11 @@ const RED = "#f44336";
 
 const KEYS: Record<string, Direction> = {
   Numpad8: "N",
-  KeyO: "N",
+  KeyI: "N",
   Numpad7: "NW",
   KeyU: "NW",
   Numpad9: "NE",
-  KeyI: "NE",
+  KeyO: "NE",
   Numpad4: "SW",
   KeyJ: "SW",
   Numpad5: "S",
