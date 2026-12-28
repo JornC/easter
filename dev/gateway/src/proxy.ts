@@ -29,6 +29,9 @@ console.log(`Serving easter files from: ${easterDistPath}`);
 // Serve static files from easter/dist directory
 app.use("/easter", express.static(easterDistPath));
 
+// The OpenLayers build the calculator serves, fetched by dev/webjars.sh
+app.use("/webjars", express.static(path.resolve(__dirname, "../../webjars")));
+
 app.use("/api", apiProxy);
 app.use("/", exampleProxy);
 

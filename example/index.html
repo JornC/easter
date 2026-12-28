@@ -4,9 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Map Game Test</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol/ol.css" />
+    <link rel="stylesheet" href="/webjars/openlayers/6.14.1/ol.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.8.0/proj4.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/ol/dist/ol.js"></script>
+    <!-- The calculator's OpenLayers version, served by the dev gateway (dev/webjars.sh) -->
+    <script src="/webjars/openlayers/6.14.1/ol.js"></script>
     <style>
       html,
       body {
@@ -59,10 +60,18 @@
       // Netherlands extent in EPSG:28992
       const nlExtent = [-15000, 285000, 300000, 640000];
 
+      const rdTileGrid = () =>
+        new ol.tilegrid.WMTS({
+          origin: [-285401.92, 903401.92],
+          resolutions: [
+            3440.64, 1720.32, 860.16, 430.08, 215.04, 107.52, 53.76,
+            26.88, 13.44, 6.72, 3.36, 1.68, 0.84, 0.42, 0.21,
+          ],
+          matrixIds: Array.from({ length: 15 }, (_, i) => i.toString()),
+        });
       // Initialize OpenLayers map
       window.map = new ol.Map({
         target: "map",
-        pixelRatio: 1,
         layers: [
           new ol.layer.Tile({
             source: new ol.source.WMTS({
@@ -72,16 +81,30 @@
               format: "image/png",
               projection: "EPSG:28992",
               style: "default",
-              tileGrid: new ol.tilegrid.WMTS({
-                origin: [-285401.92, 903401.92],
-                resolutions: [
-                  3440.64, 1720.32, 860.16, 430.08, 215.04, 107.52, 53.76,
-                  26.88, 13.44, 6.72, 3.36, 1.68, 0.84, 0.42, 0.21,
-                ],
-                matrixIds: Array.from({ length: 15 }, (_, i) => i.toString()),
-              }),
+              tileGrid: rdTileGrid(),
             }),
             interpolate: true,
+          }),
+          // The calculator's other background choice and its nature areas layer, both off as a user may have them
+          new ol.layer.Tile({
+            visible: false,
+            source: new ol.source.WMTS({
+              url: "https://service.pdok.nl/hwh/luchtfotorgb/wmts/v1_0/",
+              layer: "Actueel_orthoHR",
+              matrixSet: "EPSG:28992",
+              format: "jpeg",
+              projection: "EPSG:28992",
+              style: "default",
+              tileGrid: rdTileGrid(),
+            }),
+          }),
+          new ol.layer.Image({
+            visible: false,
+            opacity: 0.8,
+            source: new ol.source.ImageWMS({
+              url: "https://calculator.aerius.nl/geoserver-calculator/wms",
+              params: { LAYERS: "calculator:wms_nature_areas_view" },
+            }),
           }),
         ],
         view: new ol.View({
@@ -89,7 +112,6 @@
           extent: nlExtent,
           minZoom: 7,
           maxZoom: 22,
-          constrainResolution: true,
           constrainOnlyCenter: true,
           enableRotation: false,
         }),

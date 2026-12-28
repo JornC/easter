@@ -10,6 +10,8 @@ SCRIPT_DIR=$(dirname $(readlink -f $0))
 cd "${SCRIPT_DIR}"
 echo $PWD
 
+./webjars.sh
+
 # Kill existing session if it exists
 tmux kill-session -t $SESSION 2>/dev/null && { echo "Waiting for existing session to close"; sleep 2; }
 
