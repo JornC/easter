@@ -28,3 +28,7 @@ pnpm-debug.log*
 
 # OpenLayers webjar for the example page (dev/webjars.sh)
 dev/webjars/
+
+# Film export cache (large, rebuilt by tools/ice/export_film.py)
+tools/ice/cache/
+__pycache__/
