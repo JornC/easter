@@ -71,7 +71,8 @@ The built file will be available at `easter/dist/easter.js`
 Snake is back from the AERIUS calculator, where it was an easter egg in 2015 and 2016. Pick it in the game list. The
 snake moves over AERIUS hexagons in six directions. Eat the red hexagon fruit to grow and reach the goal of each level;
 the snake keeps its length into the next level. If it bites itself, you start again at level 1. There are six levels,
-each with its own place, speed and goal: in NL the levels of the old game, in the UK six nature sites.
+each with its own place, speed and goal: in NL the levels of the old game, in the UK six nature sites in
+Northern Ireland.
 
 Controls: the numpad (7, 8, 9, 4, 5 and 6) or the letter keys U, I, O, J, K and L. The panel shows which key goes
 where. The keys only work while a level runs, and not while you type in a field.

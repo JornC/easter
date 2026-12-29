@@ -180,14 +180,14 @@ export const SNAKE_CONFIG: Record<"NL" | "UK", SnakeConfig> = {
     hexSize: 400,
     gridOrigin: [-4000, 4000],
     colors: snakeColors,
-    // New Forest, Eryri, Mourne, Dark Peak, North York Moors, Cairngorms
+    // In NI, to fit both the NI and the GB map: Strangford, Gullion, Mourne, Causeway, Antrim Glens, Sperrins
     levels: [
-      { center: [428246, 107353], size: 8000, goal: 5, speed: 750 },
-      { center: [260981, 354378], size: 3200, goal: 12, speed: 350 },
+      { center: [165533, 514327], size: 8000, goal: 5, speed: 750 },
+      { center: [110524, 478498], size: 3200, goal: 12, speed: 350 },
       { center: [140395, 483344], size: 6400, goal: 7, speed: 500 },
-      { center: [408545, 387580], size: 8000, goal: 14, speed: 200 },
-      { center: [469579, 499918], size: 16000, goal: 12, speed: 120 },
-      { center: [299504, 801113], size: 16000, goal: 15, speed: 80 },
+      { center: [113839, 599880], size: 8000, goal: 14, speed: 200 },
+      { center: [131505, 575341], size: 16000, goal: 12, speed: 120 },
+      { center: [76794, 558827], size: 16000, goal: 15, speed: 80 },
     ],
   },
 };
