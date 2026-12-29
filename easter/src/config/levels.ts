@@ -35,7 +35,8 @@ export const TETRIS_CONFIG: Record<"NL" | "UK", TetrisConfig> = {
     hexSize: 100,
   },
   UK: {
-    start: [433967, 332696],
+    // Lough Neagh: in NI, so it fits on both the NI and the GB map
+    start: [111900, 537450],
     gridOrigin: [-4000, 4000],
     hexSize: 400,
   },
