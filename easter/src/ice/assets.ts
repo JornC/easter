@@ -39,13 +39,19 @@ function fetchPack(): Promise<IceAssets> {
       delete (window as any)[CHUNK_CALLBACK];
       tag?.remove();
     };
+    const fail = (message: string) => {
+      finish();
+      reject(new Error(message));
+    };
     const next = (i: number) => {
+      const src = base + chunkName(i);
       tag?.remove();
       tag = document.createElement("script");
-      tag.src = base + chunkName(i);
-      tag.onerror = () => {
-        finish();
-        reject(new Error(`Could not load ${base + chunkName(i)}`));
+      tag.src = src;
+      tag.onerror = () => fail(`Could not load ${src}`);
+      // A script has run by its load event: one that did not hand over its part (an error page, say) never will.
+      tag.onload = () => {
+        if (!parts[i]) fail(`${src} is not part of the ice age`);
       };
       document.head.appendChild(tag);
     };
