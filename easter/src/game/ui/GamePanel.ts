@@ -1,6 +1,6 @@
 import { PatternName } from "../grid/GameOfLifeGrid";
 
-export type GameType = "life" | "minesweeper";
+export type GameType = "life" | "minesweeper" | "snake";
 
 export class GamePanel {
   private container: HTMLDivElement;
@@ -149,6 +149,12 @@ export class GamePanel {
     select.appendChild(lifeOption);
     select.appendChild(minesweeperOption);
 
+    const snakeOption = document.createElement("option");
+    snakeOption.value = "snake";
+    snakeOption.textContent = "Snake";
+    snakeOption.selected = this.currentGame === "snake";
+    select.appendChild(snakeOption);
+
     select.onchange = (e) => {
       const selectedGame = (e.target as HTMLSelectElement).value as GameType;
       this.currentGame = selectedGame;
@@ -168,9 +174,14 @@ export class GamePanel {
 
     if (this.currentGame === "life") {
       this.createLifeControls();
-    } else {
+    } else if (this.currentGame === "minesweeper") {
       this.createLevelButtons();
     }
+  }
+
+  /** Where a game that builds its own controls puts them. */
+  get controls(): HTMLDivElement {
+    return this.buttonContainer;
   }
 
   private createLifeControls(): void {

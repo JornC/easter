@@ -5,9 +5,11 @@ import {
   LOCALITIES,
   LocalityConfig,
   GAME_OF_LIFE_CONFIG,
+  SNAKE_CONFIG,
 } from "../config/levels";
 import { GamePanel, GameType } from "../game/ui/GamePanel";
 import { ProgressManager } from "../game/state/Progress";
+import { SnakeController } from "./SnakeController";
 import { GameOfLifeLogic } from "../game/state/GameOfLifeState";
 import { GameOfLifeGrid, PatternName } from "../game/grid/GameOfLifeGrid";
 
@@ -20,6 +22,7 @@ export class GameController {
   private map: Map | null = null;
   private progress: ProgressManager;
   private localityKey: "NL" | "UK" = "NL";
+  private snake: SnakeController | null = null;
 
   // Game of Life specific
   private lifeLogic: GameOfLifeLogic | null = null;
@@ -112,6 +115,8 @@ export class GameController {
     // Dispose current game
     if (this.currentGameType === "life") {
       this.disposeGameOfLife();
+    } else if (this.currentGameType === "snake") {
+      this.disposeSnake();
     } else {
       this.disposeMinesweeper();
     }
@@ -120,6 +125,8 @@ export class GameController {
     this.currentGameType = game;
     if (game === "life") {
       this.activateGameOfLife();
+    } else if (game === "snake") {
+      this.activateSnake();
     } else {
       this.activateMinesweeper();
     }
@@ -142,6 +149,20 @@ export class GameController {
       this.grid = null;
     }
     this.gameLogic = null;
+  }
+
+  private activateSnake() {
+    if (!this.map || !this.panel) return;
+    this.snake = new SnakeController(
+      this.map,
+      SNAKE_CONFIG[this.localityKey],
+      this.panel.controls,
+    );
+  }
+
+  private disposeSnake() {
+    this.snake?.dispose();
+    this.snake = null;
   }
 
   private clearLife() {
@@ -210,6 +231,7 @@ export class GameController {
   deactivate() {
     this.disposeGameOfLife();
     this.disposeMinesweeper();
+    this.disposeSnake();
 
     if (this.panel) {
       this.panel.dispose();
@@ -219,5 +241,6 @@ export class GameController {
     this.locality = null;
     this.onExitCallback = null;
     this.map = null;
+    this.currentGameType = "life";
   }
 }
