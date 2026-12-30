@@ -103,15 +103,16 @@ its retreat. The ice is drawn with WebGL.
 - `fields.bin`: the film's ice on the AERIUS level-3 grid (when each point freezes and thaws, the ice limit, the
   meltwater lakes and when each point goes under) and the notes the run flows with, built by
   `tools/ice/build_fields.py`
-- `hebrides.mp3`: 6:24 to 8:50 of The Hebrides (Musopen Symphony Orchestra, public domain)
+- `hebrides.mp3`: 6:24 to 8:50 of The Hebrides (Musopen Symphony Orchestra, 2012, public domain), from
+  [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mendelssohn_-_Hebrides_Overture,_Op._26_%28Musopen_Symphony%29.flac)
 - `thumb.jpg`: the film's thumbnail for the end card
 
 The build packs these into `dist/ice-0.js` to `dist/ice-5.js`, next to `easter.js`. The module loads them with script
 tags from the folder `easter.js` came from: Nexus sends no CORS headers, so `fetch` cannot read them. The release
 workflow uploads everything in `dist/`.
 
-To rebuild `fields.bin` after the film changes (this only reads the film project). The switches and the tree are the
-film's v10h release:
+The film project is not public, so `fields.bin` is kept here as built. To rebuild it after the film changes, run this
+(it only reads the film project). The switches and the tree are the film's v10h release:
 
 ```
 ICE_LOOK=15 ICE_CAM=2 ICE_CODA=1 ICE_WORKS=1 ICE_BREAK=2 ICE_V9=3 ICE_V10=6 ICE_CREDITS=2 \
