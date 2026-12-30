@@ -514,4 +514,8 @@ export class IceRenderer {
     }
     return n;
   }
+
+  dispose() {
+    this.gl.dispose();
+  }
 }

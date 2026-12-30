@@ -441,4 +441,9 @@ export class IceGL {
     gl.bindVertexArray(null);
     gl.activeTexture(gl.TEXTURE0);
   }
+
+  /** Browsers keep only a few WebGL contexts and drop the oldest, which could be one of the calculator's. */
+  dispose() {
+    this.gl.getExtension("WEBGL_lose_context")?.loseContext();
+  }
 }

@@ -555,6 +555,7 @@ export class IceAge {
     this.music?.dispose();
     if (!this.music) void this.ctx?.close();
     if (this.layer) this.map.removeLayer(this.layer);
+    this.renderer?.dispose();
     this.layers.restore();
     if (this.interaction) this.map.removeInteraction(this.interaction);
     this.unlisten.forEach((u) => u());
