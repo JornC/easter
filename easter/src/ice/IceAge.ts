@@ -79,6 +79,8 @@ export class IceAge {
   /** Capture runs without sound; the music is added to the video afterwards. */
   private silent = false;
   private lastNow = 0;
+  /** Clip time of the last picture of the default run; NaN after moving the ice by hand. */
+  private drawnTau = NaN;
 
   private mode: "show" | "manual" = "show";
   private tau = 0;
@@ -181,6 +183,9 @@ export class IceAge {
     else this.frameManual(now, dt);
     this.panel.setTime(this.tau, this.mode === "manual");
     this.layers.fade((this.map.getView().getResolution() * this.map.getSize()[1]) / 1000);
+    // Paused or at its end, the default run stands still: nothing new to draw.
+    if (this.mode === "show" && this.tau === this.drawnTau) return;
+    this.drawnTau = this.mode === "show" ? this.tau : NaN;
     this.map.render();
   }
 
@@ -511,10 +516,10 @@ export class IceAge {
     }
     if (show) {
       const glow = this.run!.glow(beat);
-      return { ops: this.ops, now, beat, twinkles, glow, frontUntil: TAU_FULL, sweeps: this.sweeps, wash };
+      return { ops: this.ops, beat, twinkles, glow, frontUntil: TAU_FULL, sweeps: this.sweeps, wash };
     }
     const s = Math.floor(now / 9) * 9;
-    return { ops: this.ops, now, beat, twinkles, glow: 0.6, frontUntil: Infinity, sweeps: [s - 9, s], wash };
+    return { ops: this.ops, beat, twinkles, glow: 0.6, frontUntil: Infinity, sweeps: [s - 9, s], wash };
   }
 
   private get sweeps(): number[] {

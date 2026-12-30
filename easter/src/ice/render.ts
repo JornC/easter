@@ -46,8 +46,6 @@ export function hash2(a: number, b: number): number {
 
 export interface Scene {
   ops: Op[];
-  /** Seconds, for effects that only need to move. */
-  now: number;
   /** Seconds of the clip, or of the effect clock without music. */
   beat: number;
   /** Times on the beat clock and strengths of the stars on the ice. */
@@ -367,7 +365,7 @@ export class IceRenderer {
     const rec = this.records;
     const f = this.frame;
     const unit = Math.max(1, W / 1600);
-    const now = scene.now;
+    const beat = scene.beat;
     const outline: number[] = [];
     for (let level = this.minLevel; level <= MAX_LEVEL; level++) {
       const u = Math.log((radius(level) * scale) / this.ratio / OUTLINE_SMALL[0]) / Math.log(OUTLINE_LARGE[0] / OUTLINE_SMALL[0]);
@@ -417,8 +415,8 @@ export class IceRenderer {
       const deep = Math.min(Math.max(rec.depth[i] / 60, 0), 1);
       const shade = Math.min(SHADES - 1, Math.floor(deep * 4.5 + h * 1.5));
       // Slow waves fixed to the ground: one moves the outline strength over the sheet, the other its hue.
-      const wa = 0.5 + 0.5 * Math.sin(2 * Math.PI * ((X * 0.0008 + Y * 0.0006) / 28 - now / 7 + h * 0.3));
-      const wb = 0.5 + 0.5 * Math.sin(2 * Math.PI * ((X * 0.0005 - Y * 0.00085) / 45 - now / 13));
+      const wa = 0.5 + 0.5 * Math.sin(2 * Math.PI * ((X * 0.0008 + Y * 0.0006) / 28 - beat / 7 + h * 0.3));
+      const wb = 0.5 + 0.5 * Math.sin(2 * Math.PI * ((X * 0.0005 - Y * 0.00085) / 45 - beat / 13));
       const hue = Math.min(EDGES - 1, Math.floor(wb * EDGES));
       const alpha = Math.min(1, outline[level] * (0.45 + 0.45 * wa + 0.2 * Math.min(scene.glow, 1)));
       if (kind === K_FREEZE) {
