@@ -17,7 +17,7 @@ jobs:
       - name: Install dependencies
         run: |
           cd easter
-          npm install
+          npm ci
 
       - name: Get package version
         id: version
